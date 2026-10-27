@@ -14,7 +14,7 @@
   const STATES = ["PENDIENTE", "REALIZADA", "CANCELADA"];
   const ZONES = ["CAUCASIA", "SAN MARCOS", "MONTELIBANO", "BUENAVISTA", "LA APARTADA", "BUENAVISTA-LA APARTADA", "TODAS"];
   // Oficinas donde se registra una venta o se realiza una encuesta (los asesores rotan entre ellas).
-  const OTHER_ACTIVITY_OPTIONS = ["Seguidores redes sociales","Test velocidad","Revisión de canales","Equipos recuperados","Acuerdos de pago","Contratos actualizados","Datos actualizados","Actualizar observación","Cambio de clave","Órdenes de servicio"];
+  const OTHER_ACTIVITY_OPTIONS = ["Seguidores redes sociales","Test velocidad","Revisión de canales","Equipos recuperados","Acuerdos de pago","Contratos actualizados","Datos actualizados","Actualizar observación","Cambio de clave","Órdenes de servicio","Programación de canales","Pagos de abogados"];
   const OFFICES = ["BUENAVISTA", "MONTELIBANO", "LA APARTADA", "CAUCASIA", "SAN MARCOS"];
   const SURVEY_QUESTIONS = {
     q2_servicio: "¿CÓMO CALIFICA EL SERVICIO PRESTADO POR GRUPO TV MAX?",
@@ -747,7 +747,7 @@
     tabla.innerHTML=list.length?list.map(s=>{
       const a=s.perfiles||{},name=[a.nombre,a.apellido].filter(Boolean).join(" ")||a.email||"—";
       return `<tr><td>${formatDate(s.fecha_encuesta)}</td><td>${escapeHTML(name)}</td><td>${escapeHTML(s.zona_encuesta||"Sin zona")}</td><td>${escapeHTML(s.codigo_nombre_usuario||"—")}</td><td>${escapeHTML(s.q2_servicio||"—")}</td><td>${escapeHTML(s.observacion_q2||"—")}</td><td>${escapeHTML(s.q3_tecnica||"—")}</td><td>${escapeHTML(s.observacion_q3||"—")}</td><td>${escapeHTML(s.q4_administrativa||"—")}</td><td>${escapeHTML(s.observacion_q4||"—")}</td><td>${escapeHTML(s.q5_agilidad||"—")}</td><td>${escapeHTML(s.q6_recomendaria||"—")}</td><td>${escapeHTML(s.q7_recomendacion||"—")}</td></tr>`;
-    }).join(""):`<tr class="empty-row"><td colspan="13">${surveys.length?"No se encontraron encuestas con los filtros seleccionados.":"No hay encuestas registradas."}</td></tr>`;
+    }).join(""):`<tr class="empty-row"><td colspan="15">${surveys.length?"No se encontraron encuestas con los filtros seleccionados.":"No hay encuestas registradas."}</td></tr>`;
   }
 
   function clearSurveyFilters(){
@@ -1137,18 +1137,18 @@
   }
   async function loadOtherManagement(force=false){
     if(currentProfile?.rol!=="administrador")return;
-    const body=id("tabla-otros-gestion");if(body)body.innerHTML='<tr><td colspan="13">Cargando datos…</td></tr>';
+    const body=id("tabla-otros-gestion");if(body)body.innerHTML='<tr><td colspan="15">Cargando datos…</td></tr>';
     let q=sbClient.from("ventas").select("id,asesor_id,fecha_venta,zona,servicio,otros_datos,perfiles:asesor_id(id,nombre,apellido,zona)").eq("servicio","Otros").order("fecha_venta",{ascending:false}).limit(5000);
     const desde=value("otros-gestion-desde"),hasta=value("otros-gestion-hasta");if(desde)q=q.gte("fecha_venta",desde);if(hasta)q=q.lte("fecha_venta",hasta);
     const {data,error}=await q;if(error){console.error("Consulta de gestión adicional falló",error);throw error;}
     const selected=value("otros-gestion-asesor"),term=value("otros-gestion-buscar").trim().toLocaleLowerCase("es");
     const map=new Map();(data||[]).forEach(r=>{const p=r.perfiles||{},name=[p.nombre,p.apellido].filter(Boolean).join(" ")||"Asesor sin nombre";if(selected&&r.asesor_id!==selected)return;if(term&&!`${name} ${p.zona||r.zona||""}`.toLocaleLowerCase("es").includes(term))return;
       if(!map.has(r.asesor_id))map.set(r.asesor_id,{id:r.asesor_id,nombre:name,zona:p.zona||r.zona||"—",counts:Object.fromEntries(OTHER_ACTIVITY_OPTIONS.map(x=>[x,0])),total:0});
-      const row=map.get(r.asesor_id);activityLabels(r).forEach(label=>{const key=OTHER_ACTIVITY_OPTIONS.find(x=>x.toLocaleLowerCase("es")===label.toLocaleLowerCase("es")|| (x==="Actualizar observación"&&label==="Actualizar observaciones") || (x==="Órdenes de servicio"&&label==="Ordenes de servicio"));if(key){row.counts[key]++;row.total++;}});
+      const row=map.get(r.asesor_id);activityLabels(r).forEach(label=>{const key=OTHER_ACTIVITY_OPTIONS.find(x=>x.toLocaleLowerCase("es")===label.toLocaleLowerCase("es")|| (x==="Actualizar observación"&&label==="Actualizar observaciones") || (x==="Órdenes de servicio"&&label==="Ordenes de servicio") || (x==="Programación de canales"&&label==="Programacion de canales"));if(key){row.counts[key]++;row.total++;}});
     });
     otherManagementRows=Array.from(map.values()).sort((a,b)=>a.nombre.localeCompare(b.nombre,"es"));
     const advisor=id("otros-gestion-asesor"),current=advisor?.value||"";if(advisor){const all=Array.from(new Map((data||[]).map(r=>[r.asesor_id,{id:r.asesor_id,nombre:[r.perfiles?.nombre,r.perfiles?.apellido].filter(Boolean).join(" ")||"Asesor sin nombre"}])).values()).sort((a,b)=>a.nombre.localeCompare(b.nombre,"es"));advisor.innerHTML='<option value="">Todos los asesores</option>'+all.map(x=>`<option value="${escapeHTML(x.id)}">${escapeHTML(x.nombre)}</option>`).join("");advisor.value=current;}
-    const tb=id("tabla-otros-gestion");if(tb)tb.innerHTML=otherManagementRows.length?otherManagementRows.map(r=>`<tr><td>${escapeHTML(r.nombre)}</td><td>${escapeHTML(r.zona)}</td>${OTHER_ACTIVITY_OPTIONS.map(x=>`<td>${r.counts[x]}</td>`).join("")}<td><strong>${r.total}</strong></td></tr>`).join(""):'<tr><td colspan="13">No hay actividades registradas con estos filtros.</td></tr>';
+    const tb=id("tabla-otros-gestion");if(tb)tb.innerHTML=otherManagementRows.length?otherManagementRows.map(r=>`<tr><td>${escapeHTML(r.nombre)}</td><td>${escapeHTML(r.zona)}</td>${OTHER_ACTIVITY_OPTIONS.map(x=>`<td>${r.counts[x]}</td>`).join("")}<td><strong>${r.total}</strong></td></tr>`).join(""):'<tr><td colspan="15">No hay actividades registradas con estos filtros.</td></tr>';
     setText("otros-gestion-count",`${otherManagementRows.length} asesor${otherManagementRows.length===1?"":"es"}`);
   }
   function buildOtherManagementHTML(){const headers=["Asesor","Zona",...OTHER_ACTIVITY_OPTIONS,"Total"];const rows=otherManagementRows.map(r=>`<tr><td>${escapeHTML(r.nombre)}</td><td>${escapeHTML(r.zona)}</td>${OTHER_ACTIVITY_OPTIONS.map(x=>`<td>${r.counts[x]}</td>`).join("")}<td><strong>${r.total}</strong></td></tr>`).join("");const period=`${value("otros-gestion-desde")||"Inicio"} – ${value("otros-gestion-hasta")||"Actual"}`;return `<div class="print-report-sheet"><div class="print-header"><div><span class="print-kicker">GESTIÓN ADICIONAL</span><h1>Gestión realizada por asesor</h1><p>Periodo: <strong>${escapeHTML(period)}</strong></p></div><div class="print-generated">Generado: ${new Date().toLocaleString("es-CO")}</div></div><section class="print-table-section"><div class="print-table-scroll"><table><thead><tr>${headers.map(x=>`<th>${escapeHTML(x)}</th>`).join("")}</tr></thead><tbody>${rows||`<tr><td colspan="${headers.length}">No hay registros para los filtros seleccionados.</td></tr>`}</tbody></table></div></section></div>`;}
