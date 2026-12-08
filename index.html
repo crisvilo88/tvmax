@@ -8,9 +8,10 @@
   <link rel="icon" type="image/x-icon" href="img/favicon.png">  
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="ic-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol><symbol id="ic-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol><symbol id="ic-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="ic-chk" viewBox="0 0 24 24"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol><symbol id="ic-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol><symbol id="ic-set" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol><symbol id="ic-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol><symbol id="ic-rf" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M3 21v-5h5"/></symbol><symbol id="ic-up" viewBox="0 0 24 24"><path d="m22 7-8.5 8.5-5-5L2 17M16 7h6v6"/></symbol><symbol id="ic-plug" viewBox="0 0 24 24"><path d="M12 22v-5M9 8V2M15 8V2M18 8v5a6 6 0 0 1-12 0V8z"/></symbol><symbol id="ic-clk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol><symbol id="ic-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="ic-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></symbol><symbol id="ic-hash" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></symbol><symbol id="ic-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol><symbol id="ic-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol><symbol id="ic-tv" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="m17 2-5 5-5-5"/></symbol><symbol id="ic-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol><symbol id="ic-wifi" viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 20h.01M2 9a15 15 0 0 1 20 0"/></symbol></defs></svg>
 <header class="navbar">
   <div class="brand-area">
-    <button id="btn-menu" class="menu-toggle hidden" type="button" aria-label="Abrir menú">☰</button>
+    <button id="btn-menu" class="menu-toggle hidden" type="button" aria-label="Abrir menú"><svg class="i" aria-hidden="true"><use href="#ic-menu"/></svg></button>
     <div><h1>Gestión de Ventas</h1><p class="navbar-subtitle">Ventas y control de instalaciones</p></div>
   </div>
   <div id="session-area" class="session-area hidden">
@@ -21,14 +22,14 @@
 
 <div id="app-shell" class="app-shell">
   <aside id="sidebar" class="sidebar hidden">
-    <div class="sidebar-head"><div class="sidebar-logo">✦</div><div><strong id="sidebar-user-name">Usuario</strong><small id="sidebar-user-role">Asesor</small></div><button id="btn-close-menu" class="sidebar-close" type="button">×</button></div>
+    <div class="sidebar-head"><div class="sidebar-logo"><svg class="i" aria-hidden="true"><use href="#ic-tv"/></svg></div><div><strong id="sidebar-user-name">Usuario</strong><small id="sidebar-user-role">Asesor</small></div><button id="btn-close-menu" class="sidebar-close" type="button">×</button></div>
     <nav id="sidebar-nav" class="sidebar-nav"></nav>
   </aside>
   <main class="container">
 
     <section id="auth-view" class="auth-layout">
       <div class="auth-card card">
-        <div class="auth-brand"><span class="auth-icon">✦</span><div><span class="eyebrow">SISTEMA COMERCIAL</span><h2>Iniciar sesión</h2></div></div>
+        <div class="auth-brand"><span class="auth-icon"><svg class="i" aria-hidden="true"><use href="#ic-tv"/></svg></span><div><span class="eyebrow">SISTEMA COMERCIAL</span><h2>Iniciar sesión</h2></div></div>
         <p class="auth-description">Ingresa con tu cuenta de asesor o administrador.</p>
         <form id="login-form" class="auth-form">
           <div class="form-group"><label for="login-email">Correo electrónico <span>*</span></label><input id="login-email" type="email" autocomplete="email" required placeholder="correo@ejemplo.com"></div>
@@ -40,13 +41,13 @@
     </section>
 
     <section id="vista-asesor" class="view hidden">
-      <div class="page-heading"><div><span class="eyebrow">DASHBOARD ASESOR</span><h2>Mi resumen comercial</h2><p id="asesor-welcome">Consulta tus ventas y el avance de tu meta mensual.</p></div><button id="btn-refresh-advisor-dashboard" type="button" class="btn-secondary">↻ Actualizar</button></div>
+      <div class="page-heading"><div><span class="eyebrow">DASHBOARD ASESOR</span><h2>Mi resumen comercial</h2><p id="asesor-welcome">Consulta tus ventas y el avance de tu meta mensual.</p></div><button id="btn-refresh-advisor-dashboard" type="button" class="btn-secondary"><svg class="i" aria-hidden="true"><use href="#ic-rf"/></svg> Actualizar</button></div>
       <div class="stats-grid advisor-stats">
-        <div class="card stat-card"><div class="stat-icon">#</div><div><h3>Total operaciones</h3><p id="asesor-total-count">0</p></div></div>
-        <div class="card stat-card"><div class="stat-icon">V</div><div><h3>Ventas</h3><p id="asesor-ventas-count">0</p></div></div>
-        <div class="card stat-card"><div class="stat-icon">R</div><div><h3>Reconexiones</h3><p id="asesor-reconexion-count">0</p></div></div>
-        <div class="card stat-card"><div class="stat-icon">!</div><div><h3>Pendientes</h3><p id="asesor-pendientes-count">0</p></div></div>
-        <div class="card stat-card"><div class="stat-icon">✓</div><div><h3>Realizadas</h3><p id="asesor-complete-count">0</p></div></div>
+        <div class="card stat-card"><div class="stat-icon"><svg class="i" aria-hidden="true"><use href="#ic-hash"/></svg></div><div><h3>Total operaciones</h3><p id="asesor-total-count">0</p></div></div>
+        <div class="card stat-card"><div class="stat-icon"><svg class="i" aria-hidden="true"><use href="#ic-up"/></svg></div><div><h3>Ventas</h3><p id="asesor-ventas-count">0</p></div></div>
+        <div class="card stat-card"><div class="stat-icon"><svg class="i" aria-hidden="true"><use href="#ic-plug"/></svg></div><div><h3>Reconexiones</h3><p id="asesor-reconexion-count">0</p></div></div>
+        <div class="card stat-card"><div class="stat-icon"><svg class="i" aria-hidden="true"><use href="#ic-clk"/></svg></div><div><h3>Pendientes</h3><p id="asesor-pendientes-count">0</p></div></div>
+        <div class="card stat-card"><div class="stat-icon"><svg class="i" aria-hidden="true"><use href="#ic-ok"/></svg></div><div><h3>Realizadas</h3><p id="asesor-complete-count">0</p></div></div>
       </div>
       <div class="card goal-card advisor-goal-compact"><div><span class="section-kicker">META MENSUAL</span><h3 id="asesor-goal-title">0 / 50 ventas</h3><p id="asesor-goal-detail">Avance de ventas del mes actual.</p></div><div class="goal-progress"><div id="asesor-goal-bar" class="goal-progress-bar"></div></div><strong id="asesor-goal-percent">0%</strong></div>
       <div class="card dashboard-card advisor-activity-card"><div class="card-heading"><div><span class="section-kicker">ACTIVIDADES DEL MES</span><h3>Mi gestión adicional</h3><p class="muted">Conteo de actividades registradas en operaciones de este mes.</p></div></div><div id="asesor-activity-bars" class="activity-bars"><p class="muted">Cargando actividades...</p></div></div>
@@ -283,14 +284,14 @@
     </section>
 
     <section id="admin-dashboard" class="view hidden">
-      <div class="page-heading"><div><span class="eyebrow">ADMINISTRACIÓN</span><h2>Dashboard general</h2><p>Visión global mensual de operaciones, instalaciones y cumplimiento comercial.</p></div><button id="btn-refresh-dashboard" type="button" class="btn-secondary">↻ Actualizar</button></div>
+      <div class="page-heading"><div><span class="eyebrow">ADMINISTRACIÓN</span><h2>Dashboard general</h2><p>Visión global mensual de operaciones, instalaciones y cumplimiento comercial.</p></div><button id="btn-refresh-dashboard" type="button" class="btn-secondary"><svg class="i" aria-hidden="true"><use href="#ic-rf"/></svg> Actualizar</button></div>
       <div class="stats-grid admin-stats">
-        <div class="card stat-card"><div class="stat-icon">#</div><div><h3>Operaciones</h3><p id="dash-total">0</p></div></div>
-        <div class="card stat-card"><div class="stat-icon">V</div><div><h3>Ventas</h3><p id="dash-ventas">0</p></div></div>
-        <div class="card stat-card"><div class="stat-icon">R</div><div><h3>Reconexiones</h3><p id="dash-reconexiones">0</p></div></div>
-        <div class="card stat-card"><div class="stat-icon">!</div><div><h3>Pendientes</h3><p id="dash-pendientes">0</p></div></div>
-        <div class="card stat-card"><div class="stat-icon">✓</div><div><h3>Instaladas</h3><p id="dash-realizadas">0</p></div></div>
-        <div class="card stat-card"><div class="stat-icon">✕</div><div><h3>Canceladas</h3><p id="dash-canceladas">0</p></div></div>
+        <div class="card stat-card"><div class="stat-icon"><svg class="i" aria-hidden="true"><use href="#ic-hash"/></svg></div><div><h3>Operaciones</h3><p id="dash-total">0</p></div></div>
+        <div class="card stat-card"><div class="stat-icon"><svg class="i" aria-hidden="true"><use href="#ic-up"/></svg></div><div><h3>Ventas</h3><p id="dash-ventas">0</p></div></div>
+        <div class="card stat-card"><div class="stat-icon"><svg class="i" aria-hidden="true"><use href="#ic-plug"/></svg></div><div><h3>Reconexiones</h3><p id="dash-reconexiones">0</p></div></div>
+        <div class="card stat-card"><div class="stat-icon"><svg class="i" aria-hidden="true"><use href="#ic-clk"/></svg></div><div><h3>Pendientes</h3><p id="dash-pendientes">0</p></div></div>
+        <div class="card stat-card"><div class="stat-icon"><svg class="i" aria-hidden="true"><use href="#ic-ok"/></svg></div><div><h3>Instaladas</h3><p id="dash-realizadas">0</p></div></div>
+        <div class="card stat-card"><div class="stat-icon"><svg class="i" aria-hidden="true"><use href="#ic-x"/></svg></div><div><h3>Canceladas</h3><p id="dash-canceladas">0</p></div></div>
       </div>
       <div class="dashboard-grid">
         <div class="card dashboard-card admin-global-goal-card">
@@ -334,7 +335,7 @@
 
 
     <section id="vista-otros-gestion" class="view hidden">
-      <div class="page-heading"><div><span class="eyebrow">ADMINISTRACIÓN</span><h2>Gestión adicional por asesor</h2><p>Consolidado de las actividades registradas en operaciones de tipo “Otros”.</p></div><button id="btn-refresh-otros-gestion" class="btn-secondary" type="button">↻ Actualizar</button></div>
+      <div class="page-heading"><div><span class="eyebrow">ADMINISTRACIÓN</span><h2>Gestión adicional por asesor</h2><p>Consolidado de las actividades registradas en operaciones de tipo “Otros”.</p></div><button id="btn-refresh-otros-gestion" class="btn-secondary" type="button"><svg class="i" aria-hidden="true"><use href="#ic-rf"/></svg> Actualizar</button></div>
       <div class="card filters-card"><div class="card-heading"><div><span class="section-kicker">FILTROS Y REPORTES</span><h3>Consulta de gestión</h3></div><div class="filter-actions"><button id="btn-clear-otros-gestion" class="btn-secondary" type="button">Limpiar filtros</button><button id="btn-preview-otros-gestion" class="btn-secondary" type="button">Vista previa</button><button id="btn-print-otros-gestion" class="btn-secondary" type="button">Imprimir</button><button id="btn-pdf-otros-gestion" class="btn-primary" type="button">Descargar PDF</button><button id="btn-excel-otros-gestion" class="btn-secondary" type="button">Descargar Excel</button></div></div><div class="filters-grid"><div class="form-group"><label for="otros-gestion-desde">Fecha desde</label><input id="otros-gestion-desde" type="date"></div><div class="form-group"><label for="otros-gestion-hasta">Fecha hasta</label><input id="otros-gestion-hasta" type="date"></div><div class="form-group"><label for="otros-gestion-asesor">Asesor</label><select id="otros-gestion-asesor"><option value="">Todos los asesores</option></select></div><div class="form-group"><label for="otros-gestion-buscar">Buscar</label><input id="otros-gestion-buscar" type="search" placeholder="Nombre o zona del asesor"></div></div></div>
       <div class="card table-card"><div class="card-heading table-heading"><div><span class="section-kicker">CONSOLIDADO</span><h3>Actividades por asesor</h3></div><span id="otros-gestion-count" class="result-count">0 asesores</span></div><div class="table-wrapper"><table><thead><tr><th>Asesor</th><th>Zona</th><th>Seguidores redes sociales</th><th>Test velocidad</th><th>Revisión de canales</th><th>Equipos recuperados</th><th>Acuerdos de pago</th><th>Contratos actualizados</th><th>Datos actualizados</th><th>Actualizar observación</th><th>Cambio de clave</th><th>Órdenes de servicio</th><th>Programación de canales</th><th>Pagos de abogados</th><th>Total</th></tr></thead><tbody id="tabla-otros-gestion"></tbody></table></div></div>
     </section>
@@ -381,10 +382,10 @@
       </div>
 
       <div class="stats-grid survey-stats">
-        <div class="card stat-card"><div class="stat-icon">#</div><div><h3>Encuestas</h3><p id="survey-total-count">0</p></div></div>
-        <div class="card stat-card"><div class="stat-icon">★</div><div><h3>Promedio servicio</h3><p id="survey-service-average">—</p></div></div>
-        <div class="card stat-card"><div class="stat-icon">✓</div><div><h3>Recomiendan</h3><p id="survey-recommend-percent">0%</p></div></div>
-        <div class="card stat-card"><div class="stat-icon">A</div><div><h3>Asesores con encuestas</h3><p id="survey-advisor-count">0</p></div></div>
+        <div class="card stat-card"><div class="stat-icon"><svg class="i" aria-hidden="true"><use href="#ic-hash"/></svg></div><div><h3>Encuestas</h3><p id="survey-total-count">0</p></div></div>
+        <div class="card stat-card"><div class="stat-icon"><svg class="i" aria-hidden="true"><use href="#ic-star"/></svg></div><div><h3>Promedio servicio</h3><p id="survey-service-average">—</p></div></div>
+        <div class="card stat-card"><div class="stat-icon"><svg class="i" aria-hidden="true"><use href="#ic-ok"/></svg></div><div><h3>Recomiendan</h3><p id="survey-recommend-percent">0%</p></div></div>
+        <div class="card stat-card"><div class="stat-icon"><svg class="i" aria-hidden="true"><use href="#ic-users"/></svg></div><div><h3>Asesores con encuestas</h3><p id="survey-advisor-count">0</p></div></div>
       </div>
 
       <div class="card dashboard-card survey-advisor-chart-card">
@@ -425,7 +426,7 @@
       <div class="card form-card">
         <div class="card-heading"><div><span class="section-kicker">RESPALDO COMPLETO</span><h3>Copia de seguridad en Excel</h3></div></div>
         <p class="muted">Genera un archivo <strong>.xlsx</strong> con dos hojas: <strong>Ventas</strong> (todas las operaciones registradas) y <strong>Perfiles</strong> (todos los asesores y administradores). Guarda este archivo en un lugar seguro periódicamente para poder restaurar la información en caso de pérdida.</p>
-        <div class="form-actions"><button id="btn-download-backup" class="btn-primary" type="button">⭳ Descargar respaldo completo</button></div>
+        <div class="form-actions"><button id="btn-download-backup" class="btn-primary" type="button"><svg class="i" aria-hidden="true"><use href="#ic-dl"/></svg> Descargar respaldo completo</button></div>
         <p id="backup-status" class="muted backup-status"></p>
       </div>
     </section>

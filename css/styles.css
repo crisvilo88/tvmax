@@ -611,3 +611,103 @@ label{color:#263247;}
 .qa-table td small{display:block;margin-top:2px;color:#77717f}
 .compact-pdf .qa-table th.qa-head{font-size:8px}
 .compact-pdf .qa-table{margin-bottom:7px;font-size:8px}
+
+
+/* ============================================================
+   TV MAX · Rediseño visual (vidrio translúcido, botones y iconos)
+   Solo apariencia: no modifica funcionalidad. Se carga al final.
+   ============================================================ */
+body{background:#eef1ff;position:relative}
+body:before,body:after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(80px);opacity:.5;pointer-events:none}
+body:before{width:440px;height:440px;background:#8b7dff;top:-140px;left:-110px}
+body:after{width:400px;height:400px;background:#4cc3f7;bottom:-130px;right:-90px}
+
+svg.i{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.18em}
+
+/* Tarjetas translúcidas */
+.card,.auth-card{
+  background:rgba(255,255,255,.58)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  border:1px solid rgba(255,255,255,.78)!important;
+  box-shadow:0 8px 32px rgba(40,50,130,.11),inset 0 1px 0 rgba(255,255,255,.4)!important;
+}
+.card:hover{border-color:rgba(255,255,255,.95)!important}
+.stat-card{background:rgba(255,255,255,.58)!important;transition:transform .2s ease,box-shadow .2s ease}
+.stat-card:hover{transform:translateY(-3px);box-shadow:0 14px 38px rgba(40,50,130,.18)!important}
+.goal-card{background:linear-gradient(115deg,rgba(255,255,255,.62),rgba(236,240,255,.5))!important}
+.admin-global-goal-card{background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(243,238,255,.5))!important}
+/* Evita que una tarjeta tape el desplegable de otra */
+.card:focus-within,.card:has(.multi-select-panel:not(.hidden)){position:relative;z-index:30}
+.multi-select-panel{background:#fff}
+
+/* Barra superior y lateral */
+.navbar{background:linear-gradient(112deg,rgba(32,38,95,.9),rgba(79,70,229,.85))!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.sidebar{background:rgba(255,255,255,.62)!important;-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border-right:1px solid rgba(255,255,255,.8)!important}
+.nav-item{display:flex;align-items:center;gap:.7rem}
+.nav-item span{display:inline-grid;place-items:center;line-height:1}
+.nav-item:active{transform:scale(.97)}
+.nav-item.active,.nav-item[aria-current="page"]{background:linear-gradient(135deg,rgba(91,80,240,.2),rgba(91,80,240,.07))!important}
+.menu-toggle,.sidebar-close{display:grid;place-items:center}
+.sidebar-logo,.auth-icon{display:grid;place-items:center;background:linear-gradient(135deg,#6a5cff,#4338ca)!important;color:#fff!important;box-shadow:0 6px 14px rgba(79,70,229,.3)}
+.sidebar-logo svg,.auth-icon svg{width:1.35rem;height:1.35rem}
+
+/* Iconos de estadísticas */
+.stat-icon{color:#fff!important;box-shadow:0 6px 14px rgba(0,0,0,.15);background:linear-gradient(135deg,#6366f1,#818cf8)!important}
+.stat-icon svg{width:22px;height:22px;vertical-align:0}
+.stats-grid .stat-card:nth-child(2) .stat-icon{background:linear-gradient(135deg,#8b5cf6,#c084fc)!important}
+.stats-grid .stat-card:nth-child(3) .stat-icon{background:linear-gradient(135deg,#0ea5e9,#38bdf8)!important}
+.stats-grid .stat-card:nth-child(4) .stat-icon{background:linear-gradient(135deg,#f59e0b,#fbbf24)!important}
+.stats-grid .stat-card:nth-child(5) .stat-icon{background:linear-gradient(135deg,#10b981,#34d399)!important}
+.stats-grid .stat-card:nth-child(6) .stat-icon{background:linear-gradient(135deg,#f43f5e,#fb7185)!important}
+
+/* Barras de progreso con brillo */
+.goal-progress-bar,.admin-goal-main-progress span{background:linear-gradient(90deg,#6366f1,#38bdf8)!important;box-shadow:0 0 14px rgba(99,102,241,.45)}
+
+/* Campos sobre vidrio */
+input,select,textarea,.multi-select-toggle{background:rgba(255,255,255,.5)!important}
+input:focus,select:focus,textarea:focus{background:rgba(255,255,255,.85)!important;box-shadow:0 0 0 4px rgba(91,80,240,.18)!important}
+
+/* Botones con efecto al presionar */
+.btn-primary,.btn-secondary,.btn-small,.btn-delete,.btn-cancel-sale,.btn-save,.btn-submit,.btn-logout,.btn-save-installation,.report-mode-switch button{
+  position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  -webkit-tap-highlight-color:transparent;user-select:none;
+  transition:transform .12s ease,box-shadow .2s ease,filter .2s ease,background .2s ease,border-color .2s ease!important;
+}
+.menu-toggle{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.btn-primary,.btn-save,.btn-submit,.btn-save-installation{
+  background:linear-gradient(135deg,#6a5cff,#4338ca)!important;color:#fff!important;border:1px solid transparent!important;
+  box-shadow:0 8px 18px rgba(79,70,229,.32),inset 0 1px 0 rgba(255,255,255,.3)!important;
+}
+.btn-primary:hover,.btn-save:hover,.btn-submit:hover,.btn-save-installation:hover{
+  transform:translateY(-2px);filter:brightness(1.06);
+  box-shadow:0 12px 26px rgba(79,70,229,.42),inset 0 1px 0 rgba(255,255,255,.3)!important;
+}
+.btn-secondary,.btn-small{
+  background:rgba(255,255,255,.6)!important;border:1px solid rgba(255,255,255,.85)!important;color:#3f46a5!important;
+  box-shadow:0 3px 10px rgba(40,50,130,.08);
+}
+.btn-secondary:hover,.btn-small:hover{background:rgba(91,80,240,.14)!important;border-color:rgba(91,80,240,.4)!important;transform:translateY(-2px)}
+.btn-delete:hover,.btn-cancel-sale:hover{transform:translateY(-2px);filter:brightness(.97)}
+.btn-logout:hover,.menu-toggle:hover{transform:translateY(-1px)}
+.btn-primary:active,.btn-save:active,.btn-submit:active,.btn-save-installation:active,
+.btn-secondary:active,.btn-small:active,.btn-delete:active,.btn-cancel-sale:active,.btn-logout:active,.menu-toggle:active,.report-mode-switch button:active{
+  transform:translateY(1px) scale(.95)!important;transition-duration:.05s!important;
+}
+.btn-primary:active,.btn-save:active,.btn-submit:active,.btn-save-installation:active{box-shadow:0 2px 6px rgba(79,70,229,.4),inset 0 3px 8px rgba(0,0,0,.25)!important}
+.btn-secondary:active,.btn-small:active{box-shadow:inset 0 2px 6px rgba(40,50,130,.18)!important}
+.btn-primary:disabled,.btn-secondary:disabled{filter:grayscale(.3);transform:none!important}
+.ripple-fx{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:ripple-fx .6s ease-out forwards;pointer-events:none}
+.btn-secondary .ripple-fx,.btn-small .ripple-fx,.btn-delete .ripple-fx,.btn-cancel-sale .ripple-fx{background:rgba(91,80,240,.28)}
+@keyframes ripple-fx{to{transform:scale(4);opacity:0}}
+
+/* Tabla sobre vidrio */
+.table-wrapper thead th{background:rgba(247,248,252,.6)!important}
+tbody tr:hover{background:rgba(91,80,240,.08)!important}
+
+@media(prefers-reduced-motion:reduce){.ripple-fx{display:none}.stat-card:hover,.btn-primary:hover,.btn-secondary:hover{transform:none}}
+
+/* Impresión / PDF: sin transparencias ni fondos decorativos */
+@media print{
+  body:before,body:after{display:none!important}
+  .card,.auth-card,.sidebar,.navbar{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+}
